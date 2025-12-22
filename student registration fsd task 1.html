@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Student Registration Form</title>
+  <style>
+    :root{
+      --card-bg: #f09409; /* orange */
+      --page-bg: #fff; 
+      --input-bg: #fff;
+      --text-color: #111;
+      --label-color: #111;
+      --muted: #333;
+    }
+
+    html,body{
+      height:100%;
+      margin:0;
+      font-family: Georgia, 'Times New Roman', serif;
+      background: #f2f2f2;
+      color:var(--text-color);
+    }
+
+    .card{
+      width:460px;
+      max-width:95%;
+      margin:40px auto;
+      background:var(--card-bg);
+      border-radius:10px;
+      padding:26px 34px;
+      box-shadow:0 6px 18px rgba(0,0,0,0.12);
+    }
+
+    h1{
+      margin:0 0 6px 0;
+      font-size:26px;
+    }
+    p.lead{
+      margin:0 0 18px 0;
+      color:rgba(0,0,0,0.65);
+      font-size:15px;
+    }
+
+    form{
+      margin-top:6px;
+    }
+
+    .row{
+      display:flex;
+      align-items:center;
+      margin-bottom:12px;
+    }
+
+    label{
+      width:120px;
+      font-weight:bold;
+      font-size:15px;
+      color:var(--label-color);
+    }
+
+    input[type="text"], input[type="email"], input[type="password"], input[type="date"], select{
+      flex:1 1 auto;
+      padding:6px 8px;
+      border-radius:4px;
+      border:1px solid rgba(0,0,0,0.25);
+      background:var(--input-bg);
+      font-family:inherit;
+      font-size:14px;
+    }
+
+    .radio-group{
+      display:flex;
+      flex-direction:column;
+      gap:6px;
+    }
+
+    .course-row{
+      align-items:stretch;
+    }
+
+    .btn{
+      display:inline-block;
+      padding:7px 12px;
+      border-radius:4px;
+      border:1px solid rgba(0,0,0,0.25);
+      background:#fff;
+      cursor:pointer;
+      font-weight:600;
+      margin-top:8px;
+    }
+
+    .small{
+      font-size:13px;
+      color:var(--muted);
+    }
+
+    /* make inputs slightly inset like the image */
+    input, select{ box-shadow: inset 0 1px 0 rgba(255,255,255,0.6); }
+
+    @media (max-width:520px){
+      .card{ padding:18px; }
+      label{ width:100px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="card" role="region" aria-label="Student Registration">
+      <h1>Student Registration Form</h1>
+      <p class="lead">Fill in this form to register</p>
+
+      <form id="regForm" onsubmit="handleSubmit(event)">
+
+        <div class="row">
+          <label for="firstName">First Name</label>
+          <input id="firstName" name="firstName" type="text" placeholder="Enter your first name" required />
+        </div>
+
+        <div class="row">
+          <label for="lastName">Last Name</label>
+          <input id="lastName" name="lastName" type="text" placeholder="Enter your last name" required />
+        </div>
+
+        <div class="row">
+          <label for="email">E-mail</label>
+          <input id="email" name="email" type="email" placeholder="Enter your e-mail" required />
+        </div>
+
+        <div class="row">
+          <label for="dob">Date of Birth</label>
+          <input id="dob" name="dob" type="date" />
+        </div>
+
+        <div class="row">
+          <label for="username">Set Username</label>
+          <input id="username" name="username" type="text" placeholder="Set Username" />
+        </div>
+
+        <div class="row">
+          <label for="password">Set Password</label>
+          <input id="password" name="password" type="password" placeholder="Set password" />
+        </div>
+
+        <div class="row" style="align-items:flex-start;">
+          <label>Gender</label>
+          <div class="radio-group" role="radiogroup" aria-label="Gender">
+            <label><input type="radio" name="gender" value="male"> Male</label>
+            <label><input type="radio" name="gender" value="female"> Female</label>
+            <label><input type="radio" name="gender" value="others"> Others</label>
+          </div>
+        </div>
+
+        <div class="row course-row">
+          <label for="course">Course :</label>
+          <select id="course" name="course">
+            <option value="">Course</option>
+            <option value="bsc">B.Sc</option>
+            <option value="btech">B.Tech</option>
+            <option value="mca">MCA</option>
+          </select>
+        </div>
+
+        <div class="row">
+          <label></label>
+          <button class="btn" type="submit">Register</button>
+        </div>
+
+      </form>
+    </section>
+  </main>
+
+  <script>
+    function handleSubmit(e){
+      e.preventDefault();
+      const form = e.target;
+      const data = new FormData(form);
+      const obj = Object.fromEntries(data.entries());
+      // Basic demo: show entered values in console
+      console.log('Form submitted:', obj);
+      alert('Registration submitted. Open console to see form data.');
+      form.reset();
+    }
+  </script>
+</body>
+</html>
